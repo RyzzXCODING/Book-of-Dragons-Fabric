@@ -1,0 +1,604 @@
+{
+  "animations": {
+    "idle": {
+      "loop": true,
+      "bones": {
+        "worldbody": {
+          "position": {
+            "y": "math.sin(anim.time * 1.5) * 0.05"
+          },
+          "rotation": {
+            "x": "math.sin(anim.time * 0.5) * 2",
+            "z": "math.cos(anim.time * 0.4) * 1"
+          }
+        },
+        "head": {
+          "rotation": {
+            "y": "math.sin(anim.time * 1) * 3",
+            "x": "math.cos(anim.time * 1.2) * 2"
+          }
+        },
+        "tail": {
+          "rotation": {
+            "z": "math.sin(anim.time * 1.8) * 5"
+          }
+        },
+        "wings": {
+          "rotation": {
+            "x": "math.cos(anim.time * 2) * 5"
+          }
+        }
+      }
+    },
+    "walk": {
+      "loop": true,
+      "bones": {
+        "legs": {
+          "rotation": {
+            "x": "math.sin(anim.time * 3) * 15"
+          }
+        },
+        "worldbody": {
+          "position": {
+            "y": "math.sin(anim.time * 3) * 0.1"
+          }
+        }
+      }
+    },
+    "run": {
+      "loop": true,
+      "bones": {
+        "legs": {
+          "rotation": {
+            "x": "math.sin(anim.time * 5) * 25"
+          }
+        },
+        "worldbody": {
+          "position": {
+            "y": "math.sin(anim.time * 5) * 0.15"
+          }
+        },
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 5) * 10"
+          }
+        }
+      }
+    },
+    "fly": {
+      "loop": true,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 4) * 45",
+            "y": "math.sin(anim.time * 2) * 15"
+          }
+        },
+        "tail": {
+          "rotation": {
+            "z": "math.sin(anim.time * 2) * 10"
+          }
+        }
+      }
+    },
+    "takeoff": {
+      "loop": false,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "lerp(0, 60, anim.progress)",
+            "y": "lerp(0, 30, anim.progress)"
+          }
+        },
+        "worldbody": {
+          "position": {
+            "y": "lerp(0, 1, anim.progress)"
+          }
+        }
+      }
+    },
+    "landing": {
+      "loop": false,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "lerp(60, 0, anim.progress)",
+            "y": "lerp(30, 0, anim.progress)"
+          }
+        },
+        "worldbody": {
+          "position": {
+            "y": "lerp(1, 0, anim.progress)"
+          }
+        }
+      }
+    },
+    "sit": {
+      "loop": true,
+      "bones": {
+        "legs": {
+          "rotation": {
+            "x": "80"
+          }
+        },
+        "wings": {
+          "rotation": {
+            "x": "-10"
+          }
+        }
+      }
+    },
+    "attack": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-30",
+            "z": "math.sin(anim.time * 10) * 10"
+          }
+        },
+        "jaw": {
+          "rotation": {
+            "x": "lerp(0, 40, math.sin(anim.time * 10))"
+          }
+        }
+      }
+    },
+    "eat": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-45"
+          }
+        },
+        "jaw": {
+          "rotation": {
+            "x": "lerp(0, 20, math.sin(anim.time * 5))"
+          }
+        }
+      }
+    },
+    "sleep": {
+      "loop": true,
+      "bones": {
+        "eyes": {
+          "rotation": {
+            "x": "0"
+          }
+        },
+        "head": {
+          "rotation": {
+            "x": "-20"
+          }
+        }
+      }
+    },
+    "roar": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "30"
+          }
+        },
+        "jaw": {
+          "rotation": {
+            "x": "60"
+          }
+        },
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 10) * 20"
+          }
+        }
+      }
+    },
+    "damage": {
+      "loop": false,
+      "bones": {
+        "worldbody": {
+          "rotation": {
+            "x": "math.sin(anim.time * 20) * 5",
+            "z": "math.cos(anim.time * 20) * 5"
+          }
+        }
+      }
+    },
+    "death": {
+      "loop": false,
+      "bones": {
+        "worldbody": {
+          "rotation": {
+            "x": "90"
+          },
+          "position": {
+            "y": "-1"
+          }
+        }
+      }
+    },
+    "tame": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-15",
+            "z": "math.sin(anim.time * 5) * 5"
+          }
+        }
+      }
+    },
+    "wing_move": {
+      "loop": true,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 6) * 45",
+            "y": "math.sin(anim.time * 3) * 15"
+          }
+        }
+      }
+    },
+    "tail_move": {
+      "loop": true,
+      "bones": {
+        "tail": {
+          "rotation": {
+            "z": "math.sin(anim.time * 2) * 10"
+          }
+        }
+      }
+    },
+    "head_neck_move": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "math.sin(anim.time * 1.5) * 5",
+            "y": "math.sin(anim.time * 1) * 5",
+            "z": "math.cos(anim.time * 1.2) * 5"
+          }
+        }
+      }
+    },
+    "special": {
+      "loop": false,
+      "bones": {
+        "worldbody": {
+          "rotation": {
+            "x": "math.sin(anim.time * 10) * 3"
+          }
+        }
+      }
+    },
+    "surprised": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-20",
+            "y": "10"
+          }
+        },
+        "eyes": {
+          "scale": {
+            "x": "1.5",
+            "y": "1.5"
+          }
+        }
+      }
+    },
+    "angry": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "15"
+          }
+        },
+        "eyebrows": {
+          "rotation": {
+            "z": "-15"
+          }
+        }
+      }
+    },
+    "side_eye": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "y": "20"
+          }
+        },
+        "eyes": {
+          "position": {
+            "x": "0.1"
+          }
+        }
+      }
+    },
+    "flavor_idle1": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-10",
+            "y": "5"
+          }
+        }
+      }
+    },
+    "flavor_idle2": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "10",
+            "y": "-5"
+          }
+        }
+      }
+    },
+    "flavor_idle3": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-5",
+            "z": "10"
+          }
+        }
+      }
+    },
+    "flavor_idle4": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "5",
+            "z": "-10"
+          }
+        }
+      }
+    },
+    "flavor_idle5": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "y": "15"
+          }
+        }
+      }
+    },
+    "flavor_idle6": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "y": "-15"
+          }
+        }
+      }
+    },
+    "flavor_sit1": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-15",
+            "y": "-5"
+          }
+        }
+      }
+    },
+    "flavor_sit2": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-10",
+            "y": "10"
+          }
+        }
+      }
+    },
+    "flavor_sit3": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-20",
+            "y": "0"
+          }
+        }
+      }
+    },
+    "flavor_sit4": {
+      "loop": false,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "-5",
+            "y": "15"
+          }
+        }
+      }
+    },
+    "flavor_fly1": {
+      "loop": false,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 6) * 60"
+          }
+        }
+      }
+    },
+    "flavor_fly2": {
+      "loop": false,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "math.cos(anim.time * 6) * 50"
+          }
+        }
+      }
+    },
+    "flavor_fly3": {
+      "loop": false,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 5) * 55"
+          }
+        }
+      }
+    },
+    "playful": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": {
+            "x": "math.sin(anim.time * 3) * 10",
+            "y": "math.sin(anim.time * 2) * 10"
+          }
+        },
+        "tail": {
+          "rotation": {
+            "z": "math.sin(anim.time * 4) * 15"
+          }
+        }
+      }
+    },
+    "air_bucking": {
+      "loop": false,
+      "bones": {
+        "worldbody": {
+          "rotation": {
+            "x": "math.sin(anim.time * 15) * 10",
+            "z": "math.cos(anim.time * 15) * 10"
+          }
+        }
+      }
+    },
+    "ground_bucking": {
+      "loop": false,
+      "bones": {
+        "worldbody": {
+          "rotation": {
+            "x": "math.sin(anim.time * 15) * 8"
+          }
+        }
+      }
+    },
+    "dive": {
+      "loop": false,
+      "bones": {
+        "worldbody": {
+          "rotation": {
+            "x": "lerp(0, -45, anim.progress)"
+          }
+        }
+      }
+    },
+    "hover": {
+      "loop": true,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 8) * 30"
+          }
+        }
+      }
+    },
+    "divebreak": {
+      "loop": false,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "lerp(-60, 0, anim.progress)"
+          }
+        }
+      }
+    },
+    "airbrake": {
+      "loop": true,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "-45",
+            "y": "math.sin(anim.time * 4) * 20"
+          }
+        }
+      }
+    },
+    "boost": {
+      "loop": true,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 10) * 80"
+          }
+        }
+      }
+    },
+    "flyup": {
+      "loop": true,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 6) * 70"
+          }
+        },
+        "worldbody": {
+          "position": {
+            "y": "lerp(0, 0.5, math.sin(anim.time * 6))"
+          }
+        }
+      }
+    },
+    "glide": {
+      "loop": true,
+      "bones": {
+        "wings": {
+          "rotation": {
+            "x": "-10",
+            "y": "5"
+          }
+        }
+      }
+    },
+    "swim": {
+      "loop": true,
+      "bones": {
+        "tail": {
+          "rotation": {
+            "z": "math.sin(anim.time * 4) * 20"
+          }
+        },
+        "wings": {
+          "rotation": {
+            "x": "math.sin(anim.time * 4) * 30"
+          }
+        }
+      }
+    },
+    "walk_back": {
+      "loop": true,
+      "bones": {
+        "legs": {
+          "rotation": {
+            "x": "math.sin(anim.time * 3) * -15"
+          }
+        }
+      }
+    },
+    "still": {
+      "loop": true,
+      "bones": {}
+    }
+  }
+}

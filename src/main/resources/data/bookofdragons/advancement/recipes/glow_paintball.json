@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:glow_ink_sac"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bookofdragons:glow_paintball_white",
+      "bookofdragons:glow_paintball_orange",
+      "bookofdragons:glow_paintball_magenta",
+      "bookofdragons:glow_paintball_light_blue",
+      "bookofdragons:glow_paintball_yellow",
+      "bookofdragons:glow_paintball_lime",
+      "bookofdragons:glow_paintball_pink",
+      "bookofdragons:glow_paintball_gray",
+      "bookofdragons:glow_paintball_light_gray",
+      "bookofdragons:glow_paintball_cyan",
+      "bookofdragons:glow_paintball_purple",
+      "bookofdragons:glow_paintball_blue",
+      "bookofdragons:glow_paintball_brown",
+      "bookofdragons:glow_paintball_green",
+      "bookofdragons:glow_paintball_red",
+      "bookofdragons:glow_paintball_black"
+    ]
+  }
+}

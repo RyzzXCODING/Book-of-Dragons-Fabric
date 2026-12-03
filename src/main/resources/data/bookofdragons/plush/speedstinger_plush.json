@@ -1,0 +1,14 @@
+{
+  "default": "bookofdragons:textures/entity/misc/speedstinger_plush.png",
+  "skins": {
+    "cyan": "bookofdragons:textures/entity/misc/speedstinger_plush.png",
+    "blue": "bookofdragons:textures/entity/misc/speedstinger_plush_blue.png",
+    "green": "bookofdragons:textures/entity/misc/speedstinger_plush_dark_green.png",
+    "lime": "bookofdragons:textures/entity/misc/speedstinger_plush_green.png",
+    "gray": "bookofdragons:textures/entity/misc/speedstinger_plush_gray.png",
+    "orange": "bookofdragons:textures/entity/misc/speedstinger_plush_orange.png",
+    "pink": "bookofdragons:textures/entity/misc/speedstinger_plush_pink.png",
+    "red": "bookofdragons:textures/entity/misc/speedstinger_plush_red.png",
+    "yellow": "bookofdragons:textures/entity/misc/speedstinger_plush_yellow.png"
+  }
+}

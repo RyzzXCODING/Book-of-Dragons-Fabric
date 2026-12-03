@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "TWT",
+    "S S"
+  ],
+  "key": {
+    "T": {
+      "item": "bookofdragons:speed_stinger_scales"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "bookofdragons:speedstinger_plush",
+    "id": "bookofdragons:speedstinger_plush",
+    "count": 1
+  }
+}

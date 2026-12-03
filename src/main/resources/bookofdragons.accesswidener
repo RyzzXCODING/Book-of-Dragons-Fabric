@@ -1,0 +1,28 @@
+# Book of Dragons Access Widener
+# Provides access to private/protected fields and methods needed for the mod
+
+# Camera access for ride camera shake and lean
+accessible net.minecraft.client.Camera <move> (DDD)V
+accessible net.minecraft.client.Camera <setRotation> (FF)V
+accessible net.minecraft.client.Camera <getMaxZoom> (D)D
+accessible net.minecraft.client.Camera <setPosition> (DDD)V
+accessible net.minecraft.client.Camera <setPosition> (Lnet/minecraft/world/phys/Vec3;)V
+
+# Entity access for dragon components
+accessible net.minecraft.world.entity.Entity <entityData> Lnet/minecraft/network/syncher/SynchedEntityData;
+accessible net.minecraft.world.entity.LivingEntity <jumpTriggerTime> I
+accessible net.minecraft.world.entity.LivingEntity <removeArrowTime> I
+
+# ItemStack access for custom items
+accessible net.minecraft.world.item.ItemStack <damage> I
+accessible net.minecraft.world.item.ItemStack <count> I
+
+# Player access for dragon interactions
+accessible net.minecraft.world.entity.player.Player <inventory> Lnet.minecraft.world.inventory/Inventory;
+
+# Level access for server-side operations
+accessible net.minecraft.world.level.Level <random> Ljava/util/Random;
+
+# BlockEntity access
+accessible net.minecraft.world.level.block.entity.BlockEntity <level> Lnet/minecraft/world/level/Level;
+accessible net.minecraft.world.level.block.entity.BlockEntity <blockPosition> Lnet/minecraft/core/BlockPos;

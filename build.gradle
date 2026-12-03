@@ -1,0 +1,100 @@
+plugins {
+    id "fabric-loom" version "1.9-SNAPSHOT"
+    id "java"
+    id "maven-publish"
+}
+
+group = "net.magister.bookofdragons"
+version = "1.4.2-1.21.11"
+archivesBaseName = "bookofdragons"
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+}
+
+repositories {
+    mavenCentral()
+    maven { url "https://maven.fabricmc.net" }
+    maven { url "https://maven.neoforged.net/releases" }
+    maven { url "https://maven.geckolib.com/" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.11"
+    mappings "net.fabricmc:yarn:1.21.11+build.1:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.19.5"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-networking-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-registry-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-rendering-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-datagen-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-keybinding-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-screen-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-transfers-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-blockentity-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-command-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-loot-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-dimensions-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-events-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-entity-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-gametest-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-item-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-particle-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-structure-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-tag-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-biome-api-v1:0.116.0+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-worldgen-api-v1:0.116.0+1.21.11"
+    
+    // For configuration
+    modImplementation "me.shedaniel:cloth-config:15.0.129-1.21.11"
+    
+    // For JSON handling
+    implementation "com.google.code.gson:gson:2.11.0"
+    
+    // GeckoLib for animations
+    modImplementation "software.bernie.geckolib:geckolib-fabric-1.21.11:5.4.5"
+}
+
+loom {
+    mappings "net.fabricmc:yarn:1.21.11+build.1:v2"
+    accessWidenerPath = file("src/main/resources/bookofdragons.accesswidener")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
+}
+
+jar {
+    manifest {
+        attributes(
+            "Fabric-Mod-ID": "bookofdragons",
+            "Fabric-Mod-Version": version,
+            "Fabric-Mod-Name": "Book of Dragons",
+            "Fabric-Mod-Authors": "MrMagister, Alpoyy (port)",
+            "Fabric-Mod-Description": "A Dreamworks Dragons/How to Train Your Dragon themed mod",
+            "Fabric-Mod-Contact": "https://github.com/RyzzXCODING/Book-of-Dragons-Fabric",
+            "Fabric-Mod-License": "All Rights Reserved",
+            "Fabric-Mod-Entry-Points": "{}"
+        )
+    }
+}
+
+tasks.named("jar") {
+    from("src/main/resources") {
+        include "fabric.mod.json"
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url = uri("build/repo")
+        }
+    }
+}

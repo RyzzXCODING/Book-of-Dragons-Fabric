@@ -1,0 +1,28 @@
+{
+  "parent": "bookofdragons:we_have_dragons",
+  "display": {
+    "icon": {
+      "item": "bookofdragons:hobgobbler_scales",
+      "id": "bookofdragons:hobgobbler_scales"
+    },
+    "title": {
+      "translate": "advancements.bookofdragons.bad_omen.title"
+    },
+    "description": {
+      "translate": "advancements.bookofdragons.bad_omen.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "met_hobgobbler": {
+      "trigger": "bookofdragons:dragon",
+      "conditions": {
+        "event": "met",
+        "dragon_type": "hobgobbler"
+      }
+    }
+  }
+}

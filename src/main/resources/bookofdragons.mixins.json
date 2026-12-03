@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "package": "net.magister.bookofdragons.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "bookofdragons.refmap.json",
+  "mixins": [
+    "client.CameraMixin",
+    "client.MinecraftMixin",
+    "entity.LivingEntityMixin",
+    "entity.PlayerMixin",
+    "world.level.LevelMixin"
+  ],
+  "client": [
+    "client.CameraMixin",
+    "client.MinecraftMixin"
+  ],
+  "server": [
+    "entity.LivingEntityMixin",
+    "entity.PlayerMixin",
+    "world.level.LevelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "bookofdragons",
+  "version": "${version}",
+  "name": "Book of Dragons",
+  "description": "A Dreamworks Dragons/How to Train Your Dragon themed mod that introduces dragons from the movies and shows that you can tame and interact with.",
+  "authors": [
+    "MrMagister",
+    "Alpoyy (Fabric port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/RyzzXCODING/Book-of-Dragons-Fabric",
+    "sources": "https://github.com/RyzzXCODING/Book-of-Dragons-Fabric",
+    "issues": "https://github.com/RyzzXCODING/Book-of-Dragons-Fabric/issues"
+  },
+  "license": "All Rights Reserved",
+  "icon": "assets/bookofdragons/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.magister.bookofdragons.BookOfDragons"
+    ],
+    "client": [
+      "net.magister.bookofdragons.BookOfDragonsClient",
+      "software.bernie.geckolib.GeckoLibClientEntryPoint"
+    ],
+    "fabric-datagen": [
+      "net.magister.bookofdragons.datagen.BookOfDragonsDataGenerator"
+    ]
+  },
+  "mixins": [
+    "bookofdragons.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "cloth-config": ">=15.0.129",
+    "geckolib": ">=5.4.5"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/fabric"
+      }
+    }
+  }
+}

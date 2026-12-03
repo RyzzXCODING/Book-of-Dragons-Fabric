@@ -1,0 +1,117 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.bookofdragons:monstrous_nightmare",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [0, 1, 0]
+      },
+      "bones": [
+        {
+          "name": "worldbody",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-4, -8, -8],
+              "size": [8, 16, 16],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "worldbody",
+          "pivot": [0, -4, -6],
+          "cubes": [
+            {
+              "origin": [-2, -6, -8],
+              "size": [4, 6, 8],
+              "uv": [32, 0]
+            }
+          ]
+        },
+        {
+          "name": "jaw",
+          "parent": "head",
+          "pivot": [0, 0, -8],
+          "cubes": [
+            {
+              "origin": [-1.5, -2, -8],
+              "size": [3, 2, 4],
+              "uv": [40, 14]
+            }
+          ]
+        },
+        {
+          "name": "eyes",
+          "parent": "head",
+          "pivot": [0, -3, -6],
+          "cubes": [
+            {
+              "origin": [-0.8, -4, -7.5],
+              "size": [1.6, 1, 1],
+              "uv": [48, 0]
+            }
+          ]
+        },
+        {
+          "name": "neck",
+          "parent": "worldbody",
+          "pivot": [0, -2, -4],
+          "cubes": [
+            {
+              "origin": [-2, -6, -4],
+              "size": [4, 8, 8],
+              "uv": [16, 16]
+            }
+          ]
+        },
+        {
+          "name": "wings",
+          "parent": "worldbody",
+          "pivot": [0, -4, -2],
+          "cubes": [
+            {
+              "origin": [-6, -2, 0],
+              "size": [12, 2, 10],
+              "uv": [0, 32]
+            }
+          ]
+        },
+        {
+          "name": "tail",
+          "parent": "worldbody",
+          "pivot": [0, -2, 8],
+          "cubes": [
+            {
+              "origin": [-2, -2, 8],
+              "size": [4, 4, 12],
+              "uv": [16, 32]
+            }
+          ]
+        },
+        {
+          "name": "legs",
+          "parent": "worldbody",
+          "pivot": [0, 4, 0],
+          "cubes": [
+            {
+              "origin": [-2, 4, -2],
+              "size": [2, 6, 4],
+              "uv": [32, 32]
+            },
+            {
+              "origin": [0, 4, -2],
+              "size": [2, 6, 4],
+              "uv": [32, 32]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
