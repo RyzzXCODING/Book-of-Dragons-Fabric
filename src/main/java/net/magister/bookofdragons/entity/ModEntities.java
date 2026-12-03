@@ -15,11 +15,11 @@ import net.magister.bookofdragons.entity.custom.toy.PlushEntity;
 import net.magister.bookofdragons.entity.custom.toy.PlushKind;
 import net.magister.bookofdragons.entity.projectile.PaintballEntity;
 import net.magister.bookofdragons.entity.projectile.SpikeProjectile;
-import net.magister.bookofdragons.platform.Registrar;
-import net.magister.bookofdragons.platform.RegistryEntry;
+import net.magister.bookofdragons.platform.registry.Registrar;
+import net.magister.bookofdragons.platform.registry.RegistryEntry;
 import net.magister.bookofdragons.platform.Services;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.registry.Registries;
+import net.minecraft.util.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 

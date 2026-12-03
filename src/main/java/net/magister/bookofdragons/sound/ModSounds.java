@@ -1,10 +1,10 @@
 package net.magister.bookofdragons.sound;
 
-import net.magister.bookofdragons.platform.Registrar;
-import net.magister.bookofdragons.platform.RegistryEntry;
+import net.magister.bookofdragons.platform.registry.Registrar;
+import net.magister.bookofdragons.platform.registry.RegistryEntry;
 import net.magister.bookofdragons.platform.Services;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.registry.Registries;
+import net.minecraft.util.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
 public class ModSounds {

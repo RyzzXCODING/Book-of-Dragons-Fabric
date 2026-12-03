@@ -3,7 +3,7 @@ package net.magister.bookofdragons.client.render.dragon;
 import net.magister.bookofdragons.entity.custom.dragon.HideousZipplebackEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
 public class HideousZipplebackRenderer extends MobRenderer<HideousZipplebackEntity, net.magister.bookofdragons.client.model.dragon.HideousZipplebackModel> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("bookofdragons", "textures/entity/dragon/hideous_zippleback.png");

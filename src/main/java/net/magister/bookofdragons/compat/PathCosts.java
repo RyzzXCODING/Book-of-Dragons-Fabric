@@ -1,6 +1,6 @@
 package net.magister.bookofdragons.compat;
 
-import net.minecraft.world.entity.Mob;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathType;
 

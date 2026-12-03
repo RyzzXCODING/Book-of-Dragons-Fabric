@@ -1,7 +1,7 @@
 package net.magister.bookofdragons.entity.component;
 
 import net.magister.bookofdragons.entity.base.dragon.DragonBase;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.item.ItemStack;
 
 public class PaintComponent implements IFaunaComponent {
     private final DragonBase entity;

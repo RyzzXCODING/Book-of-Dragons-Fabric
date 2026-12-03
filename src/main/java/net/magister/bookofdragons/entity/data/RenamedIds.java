@@ -1,7 +1,7 @@
 package net.magister.bookofdragons.entity.data;
 
 import java.util.Map;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
 public final class RenamedIds {
     public static final Map<String, String> ENTITIES = Map.of("hiddeous_zippleback", "hideous_zippleback");

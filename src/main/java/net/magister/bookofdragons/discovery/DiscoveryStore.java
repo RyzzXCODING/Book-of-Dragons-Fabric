@@ -1,7 +1,7 @@
 package net.magister.bookofdragons.discovery;
 
 import net.magister.bookofdragons.datagen.data.DragonDiscoveryData;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.entity.player.PlayerEntity;
 
 import java.util.Objects;
 import java.util.Optional;

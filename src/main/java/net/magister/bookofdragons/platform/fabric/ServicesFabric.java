@@ -3,19 +3,19 @@ package net.magister.bookofdragons.platform.fabric;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.magister.bookofdragons.platform.RegistryAccess;
-import net.magister.bookofdragons.platform.RegistryEntry;
-import net.magister.bookofdragons.platform.Registrar;
+import net.magister.bookofdragons.platform.registry.RegistryEntry;
+import net.magister.bookofdragons.platform.registry.Registrar;
 import net.magister.bookofdragons.platform.Services;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.registry.Registry;
+import net.minecraft.registry.Registries;
+import net.minecraft.resource.ResourceKey;
+import net.minecraft.util.Identifier;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
 
 import java.util.function.Supplier;
 
@@ -85,9 +85,9 @@ public class ServicesFabric implements Services {
     public ItemRegistry items() {
         return new ItemRegistry() {
             @Override
-            public RegistryEntry<Item> spawnEgg(RegistryEntry<EntityType<?>> entityType, int primaryColor, int secondaryColor, net.minecraft.world.item.Item.Properties properties) {
+            public RegistryEntry<Item> spawnEgg(RegistryEntry<EntityType<?>> entityType, int primaryColor, int secondaryColor, net.minecraft.item.Item.Properties properties) {
                 // Create a spawn egg item
-                return new RegistryEntryFabric<>(new net.minecraft.world.item.SpawnEggItem(
+                return new RegistryEntryFabric<>(new net.minecraft.item.SpawnEggItem(
                     entityType.get(), primaryColor, secondaryColor, properties
                 ));
             }
@@ -194,7 +194,7 @@ public class ServicesFabric implements Services {
                 return id;
             }
             // If we have a value, try to get its registry name
-            if (value instanceof net.minecraft.core.Registry.Entry<?> entry) {
+            if (value instanceof net.minecraft.registry.Registry.Entry<?> entry) {
                 return entry.registryKey().location();
             }
             return ResourceLocation.fromNamespaceAndPath("bookofdragons", "unknown");

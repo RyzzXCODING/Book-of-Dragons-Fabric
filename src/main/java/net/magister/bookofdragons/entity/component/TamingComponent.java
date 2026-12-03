@@ -1,7 +1,7 @@
 package net.magister.bookofdragons.entity.component;
 
 import net.magister.bookofdragons.entity.base.dragon.DragonBase;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.entity.player.PlayerEntity;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;

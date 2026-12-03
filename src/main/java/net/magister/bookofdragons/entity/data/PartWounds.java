@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -20,7 +20,7 @@ public final class PartWounds extends SimpleSynchronousResourceReloadListener {
     }
 
     public static void init() {
-        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.core.registries.Registries.ITEM).registerReloadListener(new PartWounds());
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.registry.Registries.ITEM).registerReloadListener(new PartWounds());
     }
 
     public static Wound of(String species) {

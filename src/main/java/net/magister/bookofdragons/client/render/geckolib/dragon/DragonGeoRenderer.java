@@ -12,7 +12,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
 public abstract class DragonGeoRenderer<T extends DragonBase> extends GeoEntityRenderer<T> {
     protected final DragonGeoModel<T> model;

@@ -6,16 +6,16 @@ import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.registry.BuiltInRegistries;
+import net.minecraft.registry.Registries;
+import net.minecraft.resource.ResourceKey;
+import net.minecraft.util.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.tags.TagKey;
+import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -26,7 +26,7 @@ import java.util.concurrent.Executor;
 import java.util.function.Supplier;
 
 public final class PaintKinds extends SimpleSynchronousResourceReloadListener {
-    private static final net.minecraft.core.HolderLookup.Provider PROVIDER = null;
+    private static final net.minecraft.registry.HolderLookup.Provider PROVIDER = null;
     private static volatile List<Kind> kinds = List.of();
 
     public PaintKinds() {

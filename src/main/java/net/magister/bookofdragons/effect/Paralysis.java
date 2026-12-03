@@ -1,21 +1,20 @@
 package net.magister.bookofdragons.effect;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.registry.Registries;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.util.Identifier;
+import net.minecraft.registry.tag.TagKey;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.projectile.ProjectileEntity;
+import net.minecraft.util.math.Vec3d;
 
 public final class Paralysis {
-    public static final TagKey<EntityType<?>> IMMUNE = TagKey.create(ResourceKey.createRegistryKey(Registries.ENTITY_TYPE), ResourceLocation.fromNamespaceAndPath("bookofdragons", "paralysis_immune"));
+    public static final TagKey<EntityType<?>> IMMUNE = TagKey.create(RegistryKey.createRegistryKey(Registries.ENTITY_TYPE), Identifier.of("bookofdragons", "paralysis_immune"));
     private static final String IMMUNE_UNTIL = "bookofdragons:paralysis_immune_until";
     private static final String HELD_AI = "bookofdragons:paralysis_held_ai";
 
@@ -26,7 +25,7 @@ public final class Paralysis {
         return entity.hasEffect(ModEffects.PARALYSIS.get());
     }
 
-    public static boolean is(MobEffectInstance instance) {
+    public static boolean is(StatusEffectInstance instance) {
         return instance != null && instance.is(ModEffects.PARALYSIS.get());
     }
 
@@ -34,19 +33,19 @@ public final class Paralysis {
         if (target.getType().is(IMMUNE)) {
             return false;
         }
-        return target.level().getGameTime() >= target.getPersistentData().getLong(IMMUNE_UNTIL);
+        return target.getWorld().getTime() >= target.getPersistentData().getLong(IMMUNE_UNTIL);
     }
 
     public static void take(LivingEntity target, int durationTicks) {
-        CompoundTag data = target.getPersistentData();
-        data.putLong(IMMUNE_UNTIL, immuneUntil(target.level().getGameTime(), durationTicks));
-        Vec3 velocity = target.getDeltaMovement();
-        target.setDeltaMovement(0.0, Math.min(velocity.y, 0.0), 0.0);
+        NbtCompound data = target.getPersistentData();
+        data.putLong(IMMUNE_UNTIL, immuneUntil(target.getWorld().getTime(), durationTicks));
+        Vec3d velocity = target.getVelocity();
+        target.setVelocity(0.0, Math.min(velocity.y, 0.0), 0.0);
         target.hurtMarked = true;
         target.stopUsingItem();
-        if (target instanceof Mob) {
-            Mob mob = (Mob) target;
-            if (!mob.isNoAi()) {
+        if (target instanceof LivingEntity) {
+            LivingEntity mob = (LivingEntity) target;
+            if (!mob.hasNoAi()) {
                 mob.setNoAi(true);
                 data.putBoolean(HELD_AI, true);
             }
@@ -54,13 +53,13 @@ public final class Paralysis {
     }
 
     public static void release(LivingEntity entity) {
-        CompoundTag data = entity.getPersistentData();
+        NbtCompound data = entity.getPersistentData();
         if (!data.getBoolean(HELD_AI)) {
             return;
         }
         data.remove(HELD_AI);
-        if (entity instanceof Mob) {
-            Mob mob = (Mob) entity;
+        if (entity instanceof LivingEntity) {
+            LivingEntity mob = (LivingEntity) entity;
             mob.setNoAi(false);
         }
     }
@@ -76,17 +75,17 @@ public final class Paralysis {
     }
 
     public static boolean byParalysed(DamageSource source) {
-        Entity entity = source.getEntity();
+        Entity entity = source.getAttacker();
         return entity instanceof LivingEntity && is((LivingEntity) entity);
     }
 
     public static boolean sentByParalysed(Entity entity) {
         Entity entity2;
-        return entity instanceof Projectile && (entity2 = ((Projectile) entity).getOwner()) instanceof LivingEntity && is((LivingEntity) entity2);
+        return entity instanceof ProjectileEntity && (entity2 = ((ProjectileEntity) entity).getOwner()) instanceof LivingEntity && is((LivingEntity) entity2);
     }
 
     public static void stopJump(LivingEntity entity) {
-        Vec3 velocity = entity.getDeltaMovement();
-        entity.setDeltaMovement(velocity.x, Math.min(velocity.y, 0.0), velocity.z);
+        Vec3d velocity = entity.getVelocity();
+        entity.setVelocity(velocity.x, Math.min(velocity.y, 0.0), velocity.z);
     }
 }

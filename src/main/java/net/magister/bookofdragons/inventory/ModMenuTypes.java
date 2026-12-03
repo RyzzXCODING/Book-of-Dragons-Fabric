@@ -1,9 +1,9 @@
 package net.magister.bookofdragons.inventory;
 
-import net.magister.bookofdragons.platform.Registrar;
-import net.magister.bookofdragons.platform.RegistryEntry;
+import net.magister.bookofdragons.platform.registry.Registrar;
+import net.magister.bookofdragons.platform.registry.RegistryEntry;
 import net.magister.bookofdragons.platform.Services;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.registry.Registries;
 import net.minecraft.world.inventory.MenuType;
 
 public class ModMenuTypes {

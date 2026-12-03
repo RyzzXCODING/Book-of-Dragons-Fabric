@@ -8,7 +8,7 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 import software.bernie.geckolib.util.RenderUtils;
 
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
 public abstract class DragonGeoModel<T extends DragonBase> extends GeoModel<T> {
     private final ResourceLocation modelResource;

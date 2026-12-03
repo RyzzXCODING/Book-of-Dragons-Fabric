@@ -1,11 +1,11 @@
 package net.magister.bookofdragons.particle;
 
-import net.magister.bookofdragons.platform.Registrar;
-import net.magister.bookofdragons.platform.RegistryEntry;
+import net.magister.bookofdragons.platform.registry.Registrar;
+import net.magister.bookofdragons.platform.registry.RegistryEntry;
 import net.magister.bookofdragons.platform.Services;
-import net.minecraft.core.particles.ParticleType;
-import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.particles.ParticleType;
+import net.minecraft.particles.SimpleParticleType;
+import net.minecraft.registry.Registries;
 
 public class ModParticles {
     public static final Registrar<ParticleType<?>> PARTICLE_TYPES = Services.getInstance().registries().create(Registries.PARTICLE_TYPE, "bookofdragons");

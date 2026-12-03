@@ -9,7 +9,7 @@ public final class CommonEvents {
     public static final LegacyDataEvent LEGACY_DATA = new LegacyDataEvent();
     public static final SimpleEvent<MinecraftServer> SERVER_TICK_END = new SimpleEvent<>();
     public static final SimpleEvent<MinecraftServer> SERVER_STOPPING = new SimpleEvent<>();
-    public static final SimpleEvent<net.minecraft.world.entity.player.Player> PLAYER_LOGOUT = new SimpleEvent<>();
+    public static final SimpleEvent<net.minecraft.entity.player.PlayerEntity> PLAYER_LOGOUT = new SimpleEvent<>();
     public static final CommandEvent COMMANDS = new CommandEvent();
     public static final SimpleEvent<net.minecraft.server.packs.repository.PackSource> PACK_SOURCES = new SimpleEvent<>();
     public static final SimpleEvent<net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys> RELOAD_LISTENERS = new SimpleEvent<>();

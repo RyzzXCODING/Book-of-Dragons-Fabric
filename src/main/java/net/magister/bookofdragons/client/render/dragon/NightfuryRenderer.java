@@ -4,7 +4,7 @@ import net.magister.bookofdragons.entity.custom.dragon.NightfuryEntity;
 import net.magister.bookofdragons.entity.data.DragonType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
 public class NightfuryRenderer extends MobRenderer<NightfuryEntity, net.magister.bookofdragons.client.model.dragon.NightfuryModel> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("bookofdragons", "textures/entity/dragon/nightfury.png");

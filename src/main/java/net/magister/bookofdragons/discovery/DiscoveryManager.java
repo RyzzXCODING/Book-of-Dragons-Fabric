@@ -10,8 +10,8 @@ import net.magister.bookofdragons.entity.data.DragonType;
 import net.magister.bookofdragons.network.ControlNetwork;
 import net.magister.bookofdragons.network.message.DiscoveryLevelUpdateMessage;
 import net.magister.bookofdragons.network.message.SyncDiscoveryDataMessage;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.world.ServerPlayer;
+import net.minecraft.entity.player.PlayerEntity;
 
 public class DiscoveryManager {
     public static void markEncountered(Player player, DragonType dragonType) {

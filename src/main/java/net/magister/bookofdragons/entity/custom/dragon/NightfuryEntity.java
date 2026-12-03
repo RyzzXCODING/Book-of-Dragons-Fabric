@@ -6,14 +6,14 @@ import net.magister.bookofdragons.entity.component.TamingComponent;
 import net.magister.bookofdragons.entity.component.RidingComponent;
 import net.magister.bookofdragons.entity.data.DragonType;
 import net.magister.bookofdragons.item.ModItems;
-import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.registry.tag.DamageTypeTags;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
+import net.minecraft.util.math.Vec3d;
 
 public class NightfuryEntity extends DragonBase {
     private int diveStartSoundTicks = 0;

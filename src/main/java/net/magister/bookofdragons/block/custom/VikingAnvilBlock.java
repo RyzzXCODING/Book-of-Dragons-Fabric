@@ -1,23 +1,15 @@
 package net.magister.bookofdragons.block.custom;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.block.Block;
+import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.BlockState;
+import net.minecraft.util.shape.VoxelShape;
 
 public class VikingAnvilBlock extends Block {
-    private static final VoxelShape SHAPE = Shapes.or(Block.box(0.0, 0.0, 0.0, 16.0, 4.0, 16.0), new VoxelShape[]{Block.box(2.0, 4.0, 2.0, 14.0, 12.0, 14.0), Block.box(0.0, 12.0, 0.0, 16.0, 16.0, 16.0)});
+    private static final VoxelShape SHAPE = Block.createCuboidShape(0.0, 0.0, 0.0, 16.0, 4.0, 16.0);
 
-    public VikingAnvilBlock(BlockBehaviour.Properties properties) {
+    public VikingAnvilBlock(AbstractBlock.Settings properties) {
         super(properties);
-    }
-
-    @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
     }
 }

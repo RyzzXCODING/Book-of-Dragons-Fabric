@@ -1,16 +1,16 @@
 package net.magister.bookofdragons.entity.projectile;
 
 import net.magister.bookofdragons.entity.ModEntities;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.particles.ParticleTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.AbstractArrow;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.world.World;
+import net.minecraft.util.math.Vec3d;
 
 public class SpikeProjectile extends AbstractArrow {
     public SpikeProjectile(EntityType<? extends AbstractArrow> entityType, Level level) {

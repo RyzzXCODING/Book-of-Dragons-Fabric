@@ -4,7 +4,7 @@ import net.magister.bookofdragons.entity.custom.HooliganDrifterEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
 public class HooliganDrifterRenderer extends HumanoidMobRenderer<HooliganDrifterEntity> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("bookofdragons", "textures/entity/misc/hooligan_drifter.png");

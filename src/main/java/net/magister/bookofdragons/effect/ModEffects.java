@@ -1,14 +1,14 @@
 package net.magister.bookofdragons.effect;
 
-import net.magister.bookofdragons.platform.Registrar;
-import net.magister.bookofdragons.platform.RegistryEntry;
+import net.magister.bookofdragons.platform.registry.Registrar;
+import net.magister.bookofdragons.platform.registry.RegistryEntry;
 import net.magister.bookofdragons.platform.Services;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.effect.MobEffect;
+import net.minecraft.registry.Registries;
+import net.minecraft.entity.effect.StatusEffect;
 
 public final class ModEffects {
-    public static final Registrar<MobEffect> MOB_EFFECTS = Services.getInstance().registries().create(Registries.MOB_EFFECT, "bookofdragons");
-    public static final RegistryEntry<MobEffect> PARALYSIS = MOB_EFFECTS.register("paralysis", ParalysisEffect::new);
+    public static final Registrar<StatusEffect> MOB_EFFECTS = Services.getInstance().registries().create(Registries.MOB_EFFECT, "bookofdragons");
+    public static final RegistryEntry<StatusEffect> PARALYSIS = MOB_EFFECTS.register("paralysis", ParalysisEffect::new);
 
     private ModEffects() {
     }

@@ -2,26 +2,26 @@ package net.magister.bookofdragons.item.custom;
 
 import net.magister.bookofdragons.entity.custom.toy.PlushEntity;
 import net.magister.bookofdragons.entity.custom.toy.PlushKind;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.util.ActionResult;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
 
 public class PlushItem extends Item {
-    private final net.magister.bookofdragons.platform.RegistryEntry<net.minecraft.world.entity.EntityType<PlushEntity>> entityType;
+    private final net.magister.bookofdragons.platform.registry.RegistryEntry<net.minecraft.world.entity.EntityType<PlushEntity>> entityType;
     private final PlushKind kind;
 
-    public PlushItem(net.magister.bookofdragons.platform.RegistryEntry<net.minecraft.world.entity.EntityType<PlushEntity>> entityType, PlushKind kind, Properties properties) {
+    public PlushItem(net.magister.bookofdragons.platform.registry.RegistryEntry<net.minecraft.world.entity.EntityType<PlushEntity>> entityType, PlushKind kind, Properties properties) {
         super(properties);
         this.entityType = entityType;
         this.kind = kind;
     }
 
     @Override
-    public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+    public InteractionResult useOn(net.minecraft.item.context.UseOnContext context) {
         Level level = context.getLevel();
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;

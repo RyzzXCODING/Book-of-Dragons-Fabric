@@ -1,10 +1,10 @@
 package net.magister.bookofdragons.entity.custom.toy;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.registry.BuiltInRegistries;
+import net.minecraft.util.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
+import net.minecraft.item.Item;
 
 public enum PlushKind {
     SHEEP("sheep_plush", "sheep_plush", "sheep_plush", 0.9f, 0.9f, 1.0f, Rest.ANY, "plush_low_squeak", 1.0f, true),

@@ -2,9 +2,9 @@ package net.magister.bookofdragons.client.render.projectile;
 
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
-public class SimpleProjectileRenderer<T extends net.minecraft.world.entity.projectile.Projectile> extends EntityRenderer<T> {
+public class SimpleProjectileRenderer<T extends net.minecraft.entity.projectile.Projectile> extends EntityRenderer<T> {
     private final ResourceLocation texture;
 
     public SimpleProjectileRenderer(EntityRendererProvider.Context context, ResourceLocation texture) {
@@ -22,7 +22,7 @@ public class SimpleProjectileRenderer<T extends net.minecraft.world.entity.proje
         poseStack.pushPose();
         poseStack.scale(0.5f, 0.5f, 0.5f);
         net.minecraft.client.renderer.texture.TextureAtlasSprite sprite = net.minecraft.client.Minecraft.getInstance().getTextureAtlas(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS).apply(texture);
-        net.minecraft.client.renderer.ItemInHandRenderer.renderItemInHand(entity, poseStack, bufferSource, packedLight, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW), 0);
+        net.minecraft.client.renderer.ItemInHandRenderer.renderItemInHand(entity, poseStack, bufferSource, packedLight, new net.minecraft.item.ItemStack(net.minecraft.item.Items.ARROW), 0);
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }

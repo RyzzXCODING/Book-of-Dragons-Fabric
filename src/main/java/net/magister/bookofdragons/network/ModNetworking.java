@@ -1,7 +1,7 @@
 package net.magister.bookofdragons.network;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
 public class ModNetworking {
     public static void register() {

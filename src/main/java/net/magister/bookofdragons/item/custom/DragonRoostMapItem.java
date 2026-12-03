@@ -1,16 +1,16 @@
 package net.magister.bookofdragons.item.custom;
 
-import net.minecraft.core.registries.Registries;
+import net.minecraft.registry.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.resource.ResourceKey;
+import net.minecraft.util.Identifier;
+import net.minecraft.registry.tag.TagKey;
+import net.minecraft.util.ActionResult;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
+import net.minecraft.structure.Structure;
 
 public class DragonRoostMapItem extends Item {
     private final TagKey<Structure> structureTag;
@@ -25,7 +25,7 @@ public class DragonRoostMapItem extends Item {
     }
 
     @Override
-    public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+    public InteractionResult useOn(net.minecraft.item.context.UseOnContext context) {
         // Implementation would find nearby structure
         return InteractionResult.PASS;
     }

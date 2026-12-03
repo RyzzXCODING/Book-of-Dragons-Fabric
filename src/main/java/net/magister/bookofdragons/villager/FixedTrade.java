@@ -4,8 +4,8 @@ import net.magister.bookofdragons.compat.Trades;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.VillagerTrades;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.trading.MerchantOffer;
 
 import org.jetbrains.annotations.Nullable;
 

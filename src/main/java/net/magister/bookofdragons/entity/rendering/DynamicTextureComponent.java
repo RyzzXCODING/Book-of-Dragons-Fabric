@@ -2,7 +2,7 @@ package net.magister.bookofdragons.entity.rendering;
 
 import net.magister.bookofdragons.entity.base.dragon.DragonBase;
 import net.magister.bookofdragons.entity.component.IFaunaComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
 public class DynamicTextureComponent implements IFaunaComponent {
     private final DragonBase entity;

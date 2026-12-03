@@ -3,7 +3,7 @@ package net.magister.bookofdragons.discovery;
 import net.magister.bookofdragons.entity.base.dragon.DragonBase;
 import net.magister.bookofdragons.entity.data.DragonType;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.entity.player.PlayerEntity;
 
 public class EncounterDetectionSystem {
     private static final double ENCOUNTER_RANGE = 32.0;

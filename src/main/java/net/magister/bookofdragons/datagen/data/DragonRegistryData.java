@@ -1,13 +1,13 @@
 package net.magister.bookofdragons.datagen.data;
 
 import net.magister.bookofdragons.entity.data.DragonType;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtList;
+import net.minecraft.nbt.NbtString;
+import net.minecraft.nbt.NbtElement;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
+import net.minecraft.util.Identifier;
+import net.minecraft.world.World;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -54,7 +54,7 @@ public class DragonRegistryData {
         return storedDragons.remove(dragonUUID);
     }
 
-    public void moved(UUID dragonUUID, net.minecraft.core.BlockPos pos, net.minecraft.core.registries.Registries.Registries registries) {
+    public void moved(UUID dragonUUID, net.minecraft.util.math.BlockPos pos, net.minecraft.registry.Registries.Registries registries) {
         Stored stored = storedDragons.get(dragonUUID);
         if (stored != null) {
             // Update position

@@ -1,12 +1,12 @@
 package net.magister.bookofdragons.block.entity;
 
 import net.magister.bookofdragons.block.ModBlocks;
-import net.magister.bookofdragons.platform.Registrar;
-import net.magister.bookofdragons.platform.RegistryEntry;
+import net.magister.bookofdragons.platform.registry.Registrar;
+import net.magister.bookofdragons.platform.registry.RegistryEntry;
 import net.magister.bookofdragons.platform.Services;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.registry.Registries;
+import net.minecraft.block.Block;
+import net.minecraft.block.entity.BlockEntityType;
 
 public class ModBlockEntities {
     public static final Registrar<BlockEntityType<?>> BLOCK_ENTITIES = Services.getInstance().registries().create(Registries.BLOCK_ENTITY_TYPE, "bookofdragons");

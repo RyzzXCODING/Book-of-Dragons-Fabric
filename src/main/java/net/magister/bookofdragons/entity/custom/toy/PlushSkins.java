@@ -5,16 +5,16 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.item.DyeColor;
 
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public final class PlushSkins extends SimpleSynchronousResourceReloadListener {
     private static volatile Map<String, Skins> tables = Map.of();
@@ -25,7 +25,7 @@ public final class PlushSkins extends SimpleSynchronousResourceReloadListener {
     }
 
     public static void init() {
-        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.core.registries.Registries.ITEM).registerReloadListener(new PlushSkins());
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.registry.Registries.ITEM).registerReloadListener(new PlushSkins());
     }
 
     @Override

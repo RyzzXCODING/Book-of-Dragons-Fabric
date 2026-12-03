@@ -4,10 +4,10 @@ import net.magister.bookofdragons.entity.custom.toy.PlushKind;
 import net.magister.bookofdragons.entity.custom.toy.PlushSkins;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.util.Identifier;
+import net.minecraft.item.DyeColor;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;

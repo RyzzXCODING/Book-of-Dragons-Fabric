@@ -7,7 +7,7 @@ import net.magister.bookofdragons.entity.custom.toy.PlushKind;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Identifier;
 
 public class PlushRenderer extends MobRenderer<PlushEntity, net.magister.bookofdragons.client.model.toy.PlushModel> {
     private final PlushKind kind;

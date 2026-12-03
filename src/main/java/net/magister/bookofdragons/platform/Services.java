@@ -1,11 +1,11 @@
 package net.magister.bookofdragons.platform;
 
 import net.magister.bookofdragons.platform.registry.Registrar;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.registry.Registries;
+import net.minecraft.resource.ResourceKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.item.Item;
+import net.minecraft.block.Block;
 
 public interface Services {
     void setInstance(Services instance);
@@ -25,11 +25,11 @@ public interface Services {
     String modId();
     
     interface RegistryAccess {
-        <T> Registrar<T> create(ResourceKey<? extends net.minecraft.core.registries.Registry<T>> registryKey, String modId);
+        <T> Registrar<T> create(ResourceKey<? extends net.minecraft.registry.Registry<T>> registryKey, String modId);
     }
     
     interface ItemRegistry {
-        RegistryEntry<Item> spawnEgg(RegistryEntry<EntityType<?>> entityType, int primaryColor, int secondaryColor, net.minecraft.world.item.Item.Properties properties);
+        RegistryEntry<Item> spawnEgg(RegistryEntry<EntityType<?>> entityType, int primaryColor, int secondaryColor, net.minecraft.item.Item.Properties properties);
     }
     
     interface BlockRegistry {

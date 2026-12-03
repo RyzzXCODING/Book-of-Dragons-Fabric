@@ -6,10 +6,11 @@ plugins {
 
 group = "net.magister.bookofdragons"
 version = "1.4.2-1.21.11"
-archivesBaseName = "bookofdragons"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    withSourcesJar()
+    withJavadocJar()
 }
 
 repositories {
@@ -22,7 +23,7 @@ dependencies {
     minecraft "com.mojang:minecraft:1.21.11"
     mappings "net.fabricmc:yarn:1.21.11+build.1:v2"
     modImplementation "net.fabricmc:fabric-loader:0.19.5"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:0.138.2+1.21.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.2+1.21.11"
     
     // For JSON handling
     implementation "com.google.code.gson:gson:2.11.0"
@@ -32,7 +33,8 @@ dependencies {
 }
 
 loom {
-    accessWidenerPath = file("src/main/resources/bookofdragons.accesswidener")
+    // Access widener temporarily disabled - format compatibility issue
+    // accessWidenerPath = file("src/main/resources/bookofdragons.accesswidener")
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -55,7 +57,8 @@ jar {
     }
 }
 
-tasks.named("jar") {
+tasks.named("jar", Jar) {
+    archiveBaseName.set("bookofdragons")
     from("src/main/resources") {
         include "fabric.mod.json"
     }

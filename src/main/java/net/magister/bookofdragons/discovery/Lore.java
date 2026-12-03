@@ -30,8 +30,8 @@ public final class Lore {
         return id.substring(id.indexOf(':') + 1);
     }
 
-    public static List<net.minecraft.resources.ResourceLocation> sorted(Set<net.minecraft.resources.ResourceLocation> ids) {
-        ArrayList<net.minecraft.resources.ResourceLocation> out = new ArrayList<>(ids);
+    public static List<net.minecraft.util.Identifier> sorted(Set<net.minecraft.util.Identifier> ids) {
+        ArrayList<net.minecraft.util.Identifier> out = new ArrayList<>(ids);
         out.sort(null);
         return out;
     }
@@ -41,18 +41,18 @@ public final class Lore {
         return new LinkedHashSet<>();
     }
 
-    public static Set<String> all(List<String> steps, List<net.minecraft.resources.ResourceLocation> foods, List<net.minecraft.resources.ResourceLocation> dislikes, List<net.minecraft.resources.ResourceLocation> hoard, List<String> seen) {
+    public static Set<String> all(List<String> steps, List<net.minecraft.util.Identifier> foods, List<net.minecraft.util.Identifier> dislikes, List<net.minecraft.util.Identifier> hoard, List<String> seen) {
         LinkedHashSet<String> out = new LinkedHashSet<>();
         for (String step : steps) {
             out.add(ASK + step);
         }
-        for (net.minecraft.resources.ResourceLocation food : foods) {
+        for (net.minecraft.util.Identifier food : foods) {
             out.add(FOOD + food);
         }
-        for (net.minecraft.resources.ResourceLocation food : dislikes) {
+        for (net.minecraft.util.Identifier food : dislikes) {
             out.add(DISLIKE + food);
         }
-        for (net.minecraft.resources.ResourceLocation item : hoard) {
+        for (net.minecraft.util.Identifier item : hoard) {
             out.add(GIFT + item);
         }
         if (!steps.isEmpty()) {

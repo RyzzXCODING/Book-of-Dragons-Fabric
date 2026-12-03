@@ -2,7 +2,7 @@ package net.magister.bookofdragons.entity.component;
 
 import net.magister.bookofdragons.entity.base.dragon.DragonBase;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.entity.player.PlayerEntity;
 
 public class InventoryComponent implements IFaunaComponent {
     private final DragonBase entity;

@@ -18,8 +18,8 @@ import net.magister.bookofdragons.platform.fabric.ServicesFabric;
 import net.magister.bookofdragons.sound.ModSounds;
 import net.magister.bookofdragons.villager.ModVillagers;
 import net.magister.bookofdragons.worldgen.ModStructureProcessors;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.registry.BuiltInRegistries;
+import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

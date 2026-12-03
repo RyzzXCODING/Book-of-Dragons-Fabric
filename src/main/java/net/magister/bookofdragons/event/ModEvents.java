@@ -22,15 +22,15 @@ import net.magister.bookofdragons.entity.data.PartWounds;
 import net.magister.bookofdragons.platform.event.CommonEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public class ModEvents {
     public static void init() {
         // Register reload listeners
-        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.core.registries.Registries.ITEM).registerReloadListener(new PartWounds());
-        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.core.registries.Registries.ITEM).registerReloadListener(new PaintKinds());
-        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.core.registries.Registries.ITEM).registerReloadListener(new PlushSkins());
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.registry.Registries.ITEM).registerReloadListener(new PartWounds());
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.registry.Registries.ITEM).registerReloadListener(new PaintKinds());
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.registry.Registries.ITEM).registerReloadListener(new PlushSkins());
         
         // Register entity attributes
         registerEntityAttributes();
