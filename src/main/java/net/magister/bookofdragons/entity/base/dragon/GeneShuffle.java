@@ -27,17 +27,24 @@ public final class GeneShuffle {
     public static void init() {
         CommonEvents.SERVER_TICK_END.register(GeneShuffle::tick);
         CommonEvents.SERVER_STOPPING.register(server -> SHUFFLED.clear());
-        CommonEvents.COMMANDS.register((dispatcher, context) -> dispatcher.register(
-            ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal("geneshuffle").requires(source -> source.hasPermission(2)))
-                .then(Commands.literal("stop").executes(ctx -> {
-                    SHUFFLED.clear();
-                    ((CommandSourceStack)ctx.getSource()).sendSuccess(() -> Component.literal("Gene shuffle stopped"), false);
-                    return 1;
-                })))
-                .then(((RequiredArgumentBuilder)Commands.argument("targets", EntityArgument.entities()).executes(ctx -> GeneShuffle.start(EntityArgument.getEntities(ctx, "targets"), 10, (CommandSourceStack)ctx.getSource())))
-                    .then(Commands.argument("ticks", IntegerArgumentType.integer(0, 1200)).executes(ctx -> GeneShuffle.start(EntityArgument.getEntities(ctx, "targets"), IntegerArgumentType.getInteger(ctx, "ticks"), (CommandSourceStack)ctx.getSource())))
-                )
-        ));
+        CommonEvents.COMMANDS.register((dispatcher, context) -> {
+            RequiredArgumentBuilder<CommandSourceStack, ?> targetsArg =
+                Commands.argument("targets", EntityArgument.entities())
+                    .executes(ctx -> GeneShuffle.start(EntityArgument.getEntities(ctx, "targets"), 10, (CommandSourceStack)ctx.getSource()))
+                    .then(Commands.argument("ticks", IntegerArgumentType.integer(0, 1200))
+                        .executes(ctx -> GeneShuffle.start(EntityArgument.getEntities(ctx, "targets"), IntegerArgumentType.getInteger(ctx, "ticks"), (CommandSourceStack)ctx.getSource())));
+            LiteralArgumentBuilder<CommandSourceStack> cmd =
+                Commands.literal("geneshuffle")
+                    .requires(source -> source.hasPermission(2))
+                    .then(Commands.literal("stop").executes(ctx -> {
+                        SHUFFLED.clear();
+                        ((CommandSourceStack)ctx.getSource()).sendSuccess(() -> Component.literal("Gene shuffle stopped"), false);
+                        return 1;
+                    }))
+                    .then(targetsArg);
+            dispatcher.register(cmd);
+            return 1;
+        });
     }
 
     private static int start(Collection<? extends Entity> targets, int ticks, CommandSourceStack source) {

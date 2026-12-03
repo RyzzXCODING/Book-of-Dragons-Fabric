@@ -1,3 +1,4 @@
+classTweaker 2 net.minecraft
 # Book of Dragons Access Widener
 # Provides access to private/protected fields and methods needed for the mod
 
@@ -18,7 +19,7 @@ accessible net.minecraft.world.item.ItemStack <damage> I
 accessible net.minecraft.world.item.ItemStack <count> I
 
 # Player access for dragon interactions
-accessible net.minecraft.world.entity.player.Player <inventory> Lnet.minecraft.world.inventory/Inventory;
+accessible net.minecraft.world.entity.player.Player <inventory> Lnet/minecraft/world/inventory/Inventory;
 
 # Level access for server-side operations
 accessible net.minecraft.world.level.Level <random> Ljava/util/Random;

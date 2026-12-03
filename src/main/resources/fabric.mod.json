@@ -36,7 +36,6 @@
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": "*",
-    "cloth-config": ">=15.0.129",
     "geckolib": ">=5.4.5"
   },
   "custom": {

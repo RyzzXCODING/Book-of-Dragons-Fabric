@@ -8,7 +8,7 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.id == "fabric-loom") {
-                useModule("com.fabricmc.loom:fabric-loom:1.9-SNAPSHOT")
+                useModule("fabric-loom:fabric-loom.gradle.plugin:1.15.4")
             }
         }
     }
